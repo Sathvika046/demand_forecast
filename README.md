@@ -13,7 +13,8 @@ restaurant-demand-forecast/
 │   │   ├── __init__.py
 │   │   ├── main.py               ← FastAPI app + CORS
 │   │   ├── data/
-│   │   │   └── restaurant_orders_sample.csv   ← Sample dataset
+│   │   │   ├── restaurant_orders_sample.csv   ← Sample dataset
+│   │   │   └── training_data.csv
 │   │   ├── model/                ← Trained Prophet model saved here
 │   │   └── routes/
 │   │       ├── __init__.py
@@ -22,7 +23,7 @@ restaurant-demand-forecast/
 │   │       ├── metrics.py        ← GET  /api/metrics, /api/eda
 │   │       └── simulate.py       ← POST /api/simulate (no CSV needed)
 │   ├── requirements.txt
-│ ├── frontend/
+├── frontend/
 │   ├── app/
 │   │   ├── layout.tsx
 │   │   ├── page.tsx              ← Main React UI (4 tabs)
@@ -32,7 +33,8 @@ restaurant-demand-forecast/
 │   ├── tsconfig.json
 │   ├── tailwind.config.ts
 │   ├── postcss.config.js
-│└── README.md
+│   ├── next-env.d.ts
+└── README.md
 ```
 
 ---
@@ -45,8 +47,8 @@ restaurant-demand-forecast/
 | POST   | `/api/upload`               | Upload CSV & train Prophet model         |
 | POST   | `/api/simulate`             | Generate synthetic data & train model    |
 | GET    | `/api/forecast?days=30`     | Get N-day demand forecast                |
-| GET    | `/api/forecast/weekly-summary` | Aggregated weekly demand             |
-| GET    | `/api/forecast/monthly-summary`| Aggregated monthly demand            |
+| GET    | `/api/forecast/weekly-summary` | Aggregated weekly demand              |
+| GET    | `/api/forecast/monthly-summary`| Aggregated monthly demand             |
 | GET    | `/api/metrics`              | Model performance metrics (MAE/RMSE/R²)  |
 | GET    | `/api/eda`                  | EDA data (daily, by-DOW, by-month)       |
 | GET    | `/api/training-status`      | Check if model is trained                |
@@ -165,22 +167,8 @@ For production, set this in `frontend/.env.local`:
 NEXT_PUBLIC_API_URL=https://your-backend-domain.com
 ```
 
----
-
-## ✅ Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| `Prophet install fails` | Run inside Docker, or install `cmdstan` manually |
-| `CORS error in browser` | Ensure backend is on port 8000, not another port |
-| `Model not found (400)` | Click "Use Simulated Data" first to train the model |
-| `Port already in use` | Kill existing processes on 3000/8000, or change ports in docker-compose |
-
----
-
 ## 📦 Deliverables
 
 - ✅ `backend/` — FastAPI REST API with Prophet ML model
 - ✅ `frontend/` — Next.js dashboard with 4 analysis tabs
 - ✅ `backend/app/data/restaurant_orders_sample.csv` — 912-day sample dataset
-- ✅ API docs auto-generated at `/docs` (Swagger UI)
