@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.local
+venv/
+.venv/
+*.pkl
+backend/app/model/*.pkl
+backend/app/data/training_data.csv
+node_modules/
+.next/
+*.log
+.DS_Store
